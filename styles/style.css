@@ -1,0 +1,448 @@
+/* Основные стили страницы.
+   Имена классов like-icon, card__like-button, card__icon-button, button__text,
+   is-liked и разметка переключателя тем связаны со скриптами — не переименовывайте их. */
+
+.page {
+  color: var(--main-color, #000);
+  font-family: var(--font, Arial, sans-serif);
+  font-size: var(--main-font-size, 1.125rem);
+  line-height: normal;
+  background-color: var(--bg-color, #fff);
+  background-image: var(--bg-image);
+  background-size: cover;
+  min-inline-size: 320px;
+  min-block-size: 100dvb;
+  font-variation-settings: 'wght' var(--card-font-weight, 400);
+}
+
+.sprite {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
+
+.container {
+  margin: 0 auto;
+  inline-size: var(--card-inline-size, min(100%, 700px));
+}
+
+/* Шапка */
+
+.header {
+  padding-block: clamp(70px, 9vw, 100px);
+}
+
+.header__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2px solid var(--main-color, #000);
+  padding-block: clamp(100px, 12vw, 136px) 23px;
+  font-family: var(--font-accent, 'Courier New', monospace);
+  text-transform: uppercase;
+  background-color: var(--bg-color, #fff);
+}
+
+.header__logo {
+  margin-block-end: 20px;
+  font-size: clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.header__logo:focus-visible,
+.header__title:focus-visible {
+  outline: 2px solid var(--main-color, #000);
+  outline-offset: 4px;
+}
+
+.header__title {
+  margin-block-end: 25px;
+  font-size: clamp(0.875rem, 0.6769rem + 0.8451vw, 1.4375rem);
+  font-weight: 400;
+}
+
+.theme-menu {
+  align-self: flex-start;
+}
+
+.theme-menu__list {
+  display: grid;
+  gap: 12px;
+  padding-inline-start: 20px;
+}
+
+.theme-menu__button {
+  position: relative;
+  display: block;
+  border: none;
+  padding: 0;
+  font-size: var(--accent-font-size, 0.875rem);
+  text-transform: inherit;
+  background-color: transparent;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.theme-menu__button::before {
+  content: "▶";
+  position: absolute;
+  opacity: 0;
+  transform: translateX(0);
+  animation: triangle-move 0.5s ease-in-out infinite alternate;
+  inset-inline-start: -20px;
+  inset-block-start: 0;
+}
+
+.theme-menu__button[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.theme-menu__button[disabled]::before {
+  opacity: 0.6;
+}
+
+.theme-menu__button:hover {
+  opacity: 0.6;
+}
+
+.theme-menu__button:focus {
+  outline: none;
+}
+
+.theme-menu__button:focus-visible {
+  outline: 2px solid var(--main-color, #000);
+  outline-offset: 4px;
+  opacity: 0.6;
+}
+
+/* Карточки */
+
+.main__container {
+  display: grid;
+  gap: 50px;
+}
+
+.article {
+  border: 2px solid var(--main-color, #000);
+  background-color: var(--bg-color, #fff);
+}
+
+.article__title {
+  padding-inline: 10px;
+  padding-block: 4.5px 3.5px;
+  font-size: var(--main-font-size, 1.125rem);
+  line-height: 1.2;
+  font-variation-settings: 'wght' var(--card-title-font-weight, 700);
+}
+
+.article__body {
+  display: flex;
+  flex-direction: column;
+  padding: 25px;
+  font-size: var(--main-font-size, 1.125rem);
+  line-height: 1.1667;
+}
+
+.article__text {
+  margin-block: 0 27px;
+}
+
+.article__opinion {
+  margin-block-end: 25px;
+}
+
+.article__img-wrapper {
+  position: relative;
+  border-block: 2px solid var(--main-color, #000);
+}
+
+.article__img {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  vertical-align: middle;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.article__img--blur {
+  filter: blur(4px);
+}
+
+.article__img--brightness {
+  filter: brightness(5);
+}
+
+.article__img--saturate {
+  filter: saturate(5);
+}
+
+.article__img--grayscale {
+  filter: grayscale(1);
+}
+
+.article__img--hue-rotate {
+  filter: hue-rotate(180deg);
+}
+
+.article__img--mix {
+  filter: blur(4px) invert(100%);
+}
+
+.article__img--sepia {
+  filter: sepia(1);
+}
+
+.article__img-label {
+  position: absolute;
+  opacity: 0.5;
+  color: var(--main-color, #000);
+  font-family: var(--font-accent, 'Courier New', monospace);
+  font-size: var(--accent-font-size, 0.875rem);
+  text-transform: uppercase;
+  text-shadow:
+    -1px 0 var(--bg-color, #fff),
+    0 1px var(--bg-color, #fff),
+    1px 0 var(--bg-color, #fff),
+    0 -1px var(--bg-color, #fff);
+  inset-block-start: 23px;
+  inset-inline-end: min(3%, 25px);
+}
+
+@supports ((text-stroke: 1px var(--bg-color)) or (-webkit-text-stroke: 1px var(--bg-color))) {
+  .article__img-label {
+    text-shadow: none;
+    -webkit-text-stroke: 1px var(--bg-color, #fff);
+    text-stroke: 1px var(--bg-color, #fff);
+  }
+}
+
+/* Лайки */
+
+.card__button-wrapper {
+  display: flex;
+  align-items: center;
+  margin-inline: auto 0;
+  max-block-size: 38px;
+}
+
+.card__icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  padding: 0 4px 0 0;
+  background-color: transparent;
+  transition: border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--main-color, #000);
+}
+
+.sparks {
+  opacity: 0;
+}
+
+.contour {
+  fill: var(--heart-hover, #000);
+  transition: fill 0.1s;
+}
+
+.core {
+  fill: transparent;
+  transition: fill 0.3s 0.03s;
+}
+
+.like-icon {
+  inline-size: 39px;
+  block-size: 36px;
+}
+
+.like-icon:hover .core {
+  fill: var(--heart-hover, #000);
+  transition-delay: 0s;
+}
+
+.like-icon:active .core {
+  fill: #ff0000;
+  transition-delay: 0s;
+}
+
+.main-body {
+  fill: transparent;
+  transition: fill 0.3s 0s;
+}
+
+.like-icon:hover .main-body {
+  fill: var(--heart-hover, #000);
+  transition-delay: 0.05s;
+}
+
+.like-icon:active .main-body {
+  fill: #ff0000;
+  transition-delay: 0.05s;
+}
+
+.like-icon.is-liked .core {
+  fill: #ff0000;
+  transition-delay: 0s;
+}
+
+.like-icon.is-liked .main-body {
+  fill: #ff0000;
+  transition-delay: 0.05s;
+}
+
+.like-icon.is-liked .contour {
+  fill: #ff0000;
+  transition-delay: 0.06s;
+}
+
+.like-icon.is-liked .sparks {
+  animation: heart-sparks 0.3s 0.3s ease-in;
+}
+
+.is-liked .heart {
+  transform-origin: center;
+  animation: heart-scale 0.3s 0.1s ease-in alternate;
+}
+
+/* Кнопки */
+
+.button {
+  position: relative;
+  border: 2px solid var(--main-color, #000);
+  padding: 0;
+  background-color: var(--bg-color, #fff);
+  cursor: pointer;
+}
+
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--main-color, #000);
+  transition: transform 0.5s ease-in-out;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.button:hover::after {
+  transform: scale(1);
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--main-color, #000);
+  outline-offset: 2px;
+  box-shadow: 2px 2px 0 0 var(--main-color, #000);
+}
+
+.button__text {
+  position: relative;
+  z-index: 1;
+  color: var(--button-text-color, #fff);
+  font-family: var(--font-accent, 'Courier New', monospace);
+  font-size: var(--accent-font-size, 0.875rem);
+  line-height: 0.9;
+  mix-blend-mode: difference;
+}
+
+.save-button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  max-inline-size: 83vw;
+}
+
+.card__like-button {
+  inline-size: 130px;
+  block-size: 38px;
+}
+
+/* Подвал */
+
+.footer {
+  padding-block: 50px 105px;
+}
+
+.floppy {
+  position: relative;
+  z-index: 1;
+  color: var(--button-text-color, #fff);
+  inline-size: var(--floppy-size, 28px);
+  block-size: var(--floppy-size, 28px);
+  mix-blend-mode: difference;
+}
+
+/* Модальное окно */
+
+.modal {
+  max-inline-size: min(357px, calc(100vw - 40px));
+  border: 2px solid var(--main-color, #000);
+  padding: var(--modal-padding-inline, 30px);
+  color: var(--main-color, #000);
+  font-family: var(--font-accent, 'Courier New', monospace);
+  font-size: var(--accent-font-size, 0.875rem);
+  line-height: 1.5;
+  text-transform: uppercase;
+  background-color: var(--bg-color, #fff);
+}
+
+.modal[open] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 30px 20px;
+}
+
+.modal__title {
+  font-size: var(--accent-font-size, 0.875rem);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.modal__button {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+}
+
+.floppy--modal {
+  --floppy-size: 38px;
+}
+
+.modal::backdrop {
+  background-color: rgb(0 0 0 / 0.75);
+}
+
+/* Адаптив */
+
+@media (width <= 500px) {
+  .article__body {
+    padding: 20px;
+  }
+
+  .main__container {
+    gap: 40px;
+  }
+
+  .footer {
+    padding-block: 40px 70px;
+  }
+}
